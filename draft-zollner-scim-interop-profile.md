@@ -151,6 +151,10 @@ When a filter expression is applied to a resource-type endpoint (e.g., `/Users`,
 
 Service Providers MUST support the `excludedAttributes` query parameter ([RFC7644], Section 3.4.2.5). A `Group` resource can contain a very large number of members, so Clients SHOULD include `excludedAttributes=members` in requests that return groups unless they need the membership.
 
+### externalId with Multiple Clients
+
+[RFC7643], Section 3.1 requires a Service Provider to interpret `externalId` as scoped to the provisioning domain, and [RFC7644], Section 6.2 requires it to be unique only within a tenant. When more than one Client provisions the same resource, a Service Provider MUST keep a separate `externalId` value for each Client, MUST return to each Client the value that Client set, and MUST evaluate a Client's `"eq"` filter on `externalId` against that Client's values only.
+
 ## Pagination
 
 To ensure the reliable handling of large data sets, Service Providers MUST implement at least one of the following pagination methods for all list operations:
