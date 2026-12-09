@@ -153,9 +153,9 @@ Service Providers MUST support the `excludedAttributes` query parameter ([RFC764
 
 ## Pagination
 
-To ensure the reliable handling of large data sets, Service Providers MUST implement at least one of the following pagination methods for all list operations:
+To ensure the reliable handling of large data sets, Service Providers MUST implement at least one of the following pagination methods for all queries on resource-type endpoints, including `POST` queries to `/.search`:
 
-* Index-based pagination as defined in [RFC7644], Section 3.4.2.4.
+* Index-based pagination, as defined in [RFC7644], Section 3.4.2.4.
 * Cursor-based pagination, as defined in [RFC9865].
 
 Clients MUST support both index-based and cursor-based pagination. When a response contains `nextCursor`, Clients MUST continue retrieving results using it, including when the Client did not send a `cursor` parameter ([RFC9865], Section 2.3). Clients MUST NOT treat a response as the final page unless it indicates so under the pagination method in use. For index-based pagination, a Client MUST continue requesting pages until a response contains no `Resources`, and MUST NOT rely on `totalResults` alone to determine that no more pages remain.
@@ -164,7 +164,7 @@ Service Providers MUST include the `pagination` attribute defined in [RFC9865], 
 
 If the `count` parameter is omitted from a request, Service Providers SHOULD return at least 100 results by default. A Service Provider that enforces a maximum number of results per page MUST set that maximum to at least 100, and MUST truncate to that maximum, rather than returning an error, when the Client specifies a `count` value that exceeds it.
 
-When a request does not specify `sortBy`, Service Providers SHOULD return resources in the same order across pages of the same query, so that a Client paging through the results does not miss or repeat resources.
+When a request does not specify `sortBy`, Service Providers SHOULD return resources in the same order across pages of the same query, to reduce the chance that a Client paging through the results misses or repeats resources. Concurrent changes can still cause either ([RFC7644], Section 3.4.2.4).
 
 ## Updating Resources
 
