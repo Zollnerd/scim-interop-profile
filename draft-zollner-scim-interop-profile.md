@@ -241,7 +241,7 @@ Service Providers MUST NOT send a response to a write request (`POST`, `PUT`, `P
 
 ## Bulk Operations
 
-Support for the `/Bulk` endpoint ([RFC7644], Section 3.7) is OPTIONAL.
+Support for the `/Bulk` endpoint ([RFC7644], Section 3.7) is OPTIONAL. When a Client uses it, every operation in a Bulk request MUST meet the requirements of this profile that apply to the same request sent on its own: a `PATCH` operation follows {{updating-resources}}, `PUT` is not used, and the `version` attribute follows {{concurrency-and-versioning}}.
 
 ## Error Handling
 
