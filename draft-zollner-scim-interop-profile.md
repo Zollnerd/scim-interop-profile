@@ -30,9 +30,11 @@ normative:
   RFC9110:
   RFC8126:
   RFC8141:
+  RFC8265:
 
 informative:
   RFC6750:
+  RFC7613:
 
 ---
 
@@ -106,12 +108,12 @@ Common Attributes ([RFC7643], Section 3.1):
 *   `id`: `caseExact` is `true`. Service Providers MUST treat `abc-123` and `ABC-123` as distinct values.
 *   `externalId` (optional): `caseExact` is `true`. Service Providers MUST treat `ABC-123` and `abc-123` as distinct values, if `externalId` is supported.
 
-User Schema Attributes ([RFC7643], Section 4.1.1) -- applicable only if the User resource type is implemented:
+User Schema Attributes ([RFC7643], Section 4.1) -- applicable only if the User resource type is implemented:
 
 *   `userName`: `caseExact` is `false`. Service Providers MUST treat `JSmith` and `jsmith` as equivalent.
 *   `emails.value`: `caseExact` is `false` ([RFC7643], Sections 4.1.2 and 8.7.1). Service Providers MUST treat `user@example.com` and `USER@EXAMPLE.COM` as equivalent.
 
-[RFC7644], Section 5 also requires Service Providers to apply PRECIS preparation and comparison rules to `userName` before comparing it or evaluating its uniqueness. This profile does not change that requirement.
+[RFC7644], Section 5 also requires Service Providers to apply PRECIS preparation and comparison rules to `userName` before comparing it or evaluating its uniqueness. [RFC7644] cites [RFC7613] for these rules, which [RFC8265] replaced. Service Providers MUST use the UsernameCaseMapped profile ([RFC8265], Section 3.3), the PRECIS profile consistent with `caseExact` `false`.
 
 ## Attribute and Schema Handling
 
