@@ -237,7 +237,7 @@ Clients MUST NOT include HTTP headers related to conditional requests or entity 
 
 This requirement means the profile provides no protection against lost updates when more than one Client modifies the same resource, including multiple identity providers provisioning to the same Service Provider. This is a deliberate trade-off in favor of keeping both Clients and Service Providers simple. Because every `PATCH` operation must include a `path`, a Client's update affects only the attributes it targets.
 
-Service Providers MUST NOT send a response to a write request (`POST`, `PUT`, `PATCH`, or `DELETE`) until the write has been applied and any lock or other in-progress state held on the resource for that request has been released. A request that a Client sends after receiving that response MUST NOT be rejected because the earlier request is still being processed.
+Service Providers MUST NOT send a response to a write request (`POST`, `PUT`, `PATCH`, or `DELETE`) until the change is visible to every later `GET` of the resource from any Client and any lock or other in-progress state held on the resource for that request has been released. The change SHOULD also be visible, by then, to queries that filter on the changed attributes. Service Providers MUST NOT reject a request that a Client sends after receiving that response because the earlier request is still being processed. This profile does not cover asynchronous processing of write requests; an extension that defines it can say how it relates to this requirement.
 
 ## Bulk Operations
 
