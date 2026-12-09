@@ -59,6 +59,25 @@ This document specifies a profile for SCIM 2.0 that addresses these challenges b
 
 {::boilerplate bcp14-tagged}
 
+## Terminology
+
+This document uses the terms defined in [RFC7643], Section 1.2, and the term Base URI defined in [RFC7644], Section 1.3. It also uses the following terms:
+
+Element:
+: One value of a multi-valued attribute. [RFC7643] calls these values or, for complex multi-valued attributes, records.
+
+Collection:
+: All values of a multi-valued attribute.
+
+Collection-level operation:
+: A `PATCH` operation whose `path` names a multi-valued attribute without a filter.
+
+Resource-type endpoint:
+: The endpoint of one resource type, such as `/Users`, as distinct from the root endpoint and the discovery endpoints.
+
+Identity provider:
+: A system that holds an organization's authoritative identities and acts as a SCIM Client toward Service Providers.
+
 # Scope and Conformance
 
 This profile applies to SCIM 2.0 Service Providers and Clients.
