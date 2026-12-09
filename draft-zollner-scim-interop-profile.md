@@ -221,6 +221,10 @@ A Service Provider that rejects a PATCH operation violating the constraints defi
 * `invalidPath`: Filter fails to target a specific sub-attribute, filter matches more than one element in a multi-valued attribute, or `path` refers to an attribute that is not defined.
 * `noTarget`: Filter in the `path` of an `add` or `replace` operation matches no element.
 
+### Large Multi-valued Attributes
+
+A `Group` can have more members than fit in one request. Service Providers MUST accept a `PATCH` request with at least 100 operations, and an `add` or `remove` of at least 1,000 `members` values in one request. A Service Provider that cannot process a larger request MUST reject it with HTTP `413 Payload Too Large` ([RFC7644], Section 3.12) and MUST NOT apply any of its operations. Clients SHOULD split larger membership changes across several requests.
+
 ## Resource Lifecycle
 
 Service Providers MUST NOT treat a `PATCH` request as a deletion of the resource. A resource modified via `PATCH` MUST be retained by the Service Provider. Deletion of a resource can only be performed via an HTTP `DELETE` request.
