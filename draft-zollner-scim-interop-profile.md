@@ -247,7 +247,7 @@ Support for the `/Bulk` endpoint ([RFC7644], Section 3.7) is OPTIONAL.
 
 ### Uniqueness Conflicts
 
-When a `POST` or `PATCH` request attempts to create or modify a resource in a way that violates a uniqueness constraint (e.g., for attributes like `userName` or `emails`), the Service Provider MUST return an HTTP `409 Conflict` response ([RFC9110], Section 15.5.10). The response body MUST also include a SCIM error detail with the `scimType` set to `uniqueness`, as defined in [RFC7644], Section 3.12.
+When a `POST` or `PATCH` request attempts to create or modify a resource in a way that violates a uniqueness constraint (e.g., on `userName` or `emails.value`), the Service Provider MUST return an HTTP `409 Conflict` response ([RFC9110], Section 15.5.10), as [RFC7644], Section 3.3 requires for creation. The response body MUST also include a SCIM error response ([RFC7644], Section 3.12) with the `scimType` set to `uniqueness`. [RFC7643], Section 7 says a server MAY reject a uniqueness violation with `400 Bad Request`, and [RFC7644], Section 3.12 lists `uniqueness` among the error types for `400` responses; this profile settles the conflict in favor of `409`.
 
 ### Rate Limiting
 
