@@ -83,17 +83,17 @@ The `profiles` attribute is case exact. A Service Provider MUST return each prof
 
 Service Providers MUST implement the following configuration discovery endpoints:
 
-*  `ServiceProviderConfig` ([RFC7643], Section 4)
-*  `Schema` ([RFC7643], Section 7)
-*  `ResourceType` ([RFC7643], Section 6)
+*  `/ServiceProviderConfig` ([RFC7644], Section 4; schema in [RFC7643], Section 5)
+*  `/Schemas` ([RFC7644], Section 4; schema in [RFC7643], Section 7)
+*  `/ResourceTypes` ([RFC7644], Section 4; schema in [RFC7643], Section 6)
 
 Service Providers MUST publish an accurate list of schemas and attributes via the `/Schemas` endpoint, matching exactly what is implemented and supported by the service. All schemas referenced in resource type definitions returned by the `/ResourceTypes` endpoint MUST be available at the `/Schemas` endpoint.
 
 The schema and resource type definitions for `ServiceProviderConfig`, `Schema`, and `ResourceType` MAY be omitted from the `/Schemas` and `/ResourceTypes` endpoints respectively, as these are configuration resources rather than provisioning targets.
 
-For every `ResourceType` resource returned by the `/ResourceTypes` endpoint, Service Providers MUST populate the `id` attribute and its value MUST equal the value of the `name` attribute.
+For every `ResourceType` resource returned by the `/ResourceTypes` endpoint, Service Providers MUST populate the `id` attribute and its value MUST equal the value of the `name` attribute, so that Clients can retrieve a single resource type at `/ResourceTypes/{name}` ([RFC7644], Section 4).
 
-Clients MUST send credentials on requests to the discovery endpoints (`/ServiceProviderConfig`, `/Schemas`, and `/ResourceTypes`) in the same manner as on requests to resource endpoints.
+Service Providers MUST accept, at the discovery endpoints (`/ServiceProviderConfig`, `/Schemas`, and `/ResourceTypes`), the same credentials they accept at resource endpoints, and MAY also allow unauthenticated access to them. Clients MUST send those credentials on requests to the discovery endpoints in the same manner as on requests to resource endpoints.
 
 ## Case Sensitivity
 
