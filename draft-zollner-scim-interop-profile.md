@@ -201,10 +201,10 @@ This section applies to both multi-valued simple attributes (e.g., the `schemas`
 1.  **Collection-Level Operations:**
     *   **Replace:** If a Client targets a multi-valued attribute path without a filter (e.g., `path: "emails"` or `path: "roles"`) using the `replace` operation, the `value` MUST be an array of objects/values. The Service Provider MUST replace the entire collection with the provided array.
     *   **Add:** If a Client targets a multi-valued attribute path without a filter using the `add` operation, the `value` MUST be an array of objects/values. The Service Provider MUST append each provided value to the existing collection if it is not already present, and MUST NOT change the collection or return an error for a value that is already present ([RFC7644], Section 3.5.2.1).
-2.  **Filtering Constraints:** When using a filter to target an element within a multi-valued attribute:
-    * **Sub-attribute Requirement:** For `add` and `replace`, the `path` MUST target a specific sub-attribute of the matched element (e.g., `path: "emails[type eq \"work\"].value"`). Clients MUST NOT target the element object itself with these operations (e.g., `path: "emails[type eq \"work\"]"`).
-    * **Operator Restriction:** Clients MUST NOT use filter operators other than `eq` and `and` in a `path` value (e.g., `emails[type co \"work\"].value`).
-    * **Single-Match Requirement:** Clients MUST NOT use a filter in a `path` value that matches more than one element of the multi-valued attribute. A Client can combine sub-attribute comparisons with `and` to select a single element (e.g., `path: "emails[type eq \"work\" and value eq \"a@example.com\"].primary"`).
+2.  **Filtering Constraints:** When a Client uses a filter to select an element of a multi-valued attribute:
+    * **Sub-attribute Requirement:** For `add` and `replace`, the `path` MUST target a specific sub-attribute of the matched element (e.g., `path: "emails[type eq \"work\"].value"`). Clients MUST NOT target the element object itself with these operations (e.g., `path: "emails[type eq \"work\"]"`). [RFC7644], Section 3.5.2.3 says matching records "SHALL be replaced" but does not settle whether a `value` object replaces the whole element or only the sub-attributes it contains; to replace a whole element, a Client removes it and adds the new element.
+    * **Operator Restriction:** Clients MUST NOT use filter operators other than `"eq"` and `"and"` in a `path` value (for example, `path: "emails[type co \"work\"].value"` is not allowed).
+    * **Single-Match Requirement:** Clients MUST NOT use a filter in a `path` value that matches more than one element of the multi-valued attribute. A Client can combine sub-attribute comparisons with `"and"` to select a single element (e.g., `path: "emails[type eq \"work\" and value eq \"a@example.com\"].primary"`). Because other Clients can change the resource, a Client cannot always know how many elements a filter matches. A Service Provider that receives an operation whose filter matches more than one element MUST reject the request with HTTP `400 Bad Request` and a `scimType` of `invalidPath`, and MUST NOT apply the operation to any element.
     * **No-Match Requirement for `add` and `replace`:** Clients MUST NOT use a filter in the `path` of an `add` or `replace` operation that matches no element. To add an element to a multi-valued complex attribute, a Client uses a collection-level `add` with the complete element. If such a filter matches no element, the Service Provider MUST NOT create an element and MUST return an HTTP `400 Bad Request` with a `scimType` of `noTarget` ([RFC7644], Sections 3.5.2.3 and 3.12).
 3.  **Remove:**
     * **Filtered `remove` on a complex multi-valued attribute ([RFC7644], Section 3.5.2.2):** Clients MAY use `remove` with a filter that selects the element to remove (e.g., `path: "members[value eq \"2819c223\"]"` or `path: "emails[type eq \"work\"]"`). The operator restriction and single-match requirement above apply. Unlike `add` and `replace`, a `remove` whose filter matches no element is not an error: the Service Provider makes no change to the resource and returns a success response, so that a Client can safely retry a `remove`.
@@ -214,11 +214,11 @@ This section applies to both multi-valued simple attributes (e.g., the `schemas`
 
 ### PATCH Error Handling
 
-A Service Provider that rejects a PATCH operation violating the constraints defined in this section MUST return an HTTP `400 Bad Request` and MUST use the `scimType` values as follows:
+A Service Provider that rejects a PATCH request because one of its operations violates a constraint in {{updating-resources}} MUST return an HTTP `400 Bad Request` and MUST use the `scimType` values as follows:
 
 * `invalidSyntax`: Missing `path`, or `remove` operation containing a `value`.
-* `invalidFilter`: Filter uses an operator other than `eq` and `and`.
-* `invalidPath`: Filter fails to target a specific sub-attribute, filter matches more than one element in a multi-valued attribute, or `path` refers to an attribute that is not defined.
+* `invalidFilter`: Filter uses an operator other than `"eq"` and `"and"`.
+* `invalidPath`: An `add` or `replace` path with a filter does not end in a sub-attribute; a filter matches more than one element; a filter is used with `add` or `replace` on a simple multi-valued attribute; or `path` refers to an attribute that is not defined.
 * `noTarget`: Filter in the `path` of an `add` or `replace` operation matches no element.
 
 ## Resource Lifecycle
