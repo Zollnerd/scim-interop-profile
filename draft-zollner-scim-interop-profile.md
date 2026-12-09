@@ -67,6 +67,8 @@ This profile defines protocol behavior that is independent of the data being pro
 
 Absolute requirements and prohibitions in this document, expressed using the BCP 14 keywords "MUST", "MUST NOT", "SHALL", "SHALL NOT", and "REQUIRED" as defined in the Notational Conventions section above, are addressed to Service Providers, Clients, or both. A Service Provider is conformant with this profile if it satisfies all such requirements addressed to Service Providers and all such requirements addressed to both roles. A Client is conformant with this profile if it satisfies all such requirements addressed to Clients and all such requirements addressed to both roles.
 
+Recommendations expressed using "SHOULD", "SHOULD NOT", or "RECOMMENDED" are not conformance requirements. An implementation that departs from one remains conformant, but gives up the interoperability that the recommendation is there to provide.
+
 Service Providers claiming conformance with this profile MUST include the `conformsTo` attribute, defined below, in their `ServiceProviderConfig` response, and MUST include the identifier of this profile, `urn:ietf:params:scim:profile:interop`, in its `profiles` sub-attribute. A Service Provider MAY list the identifiers of additional profiles it conforms to. A Service Provider that does not conform to this profile MUST NOT include this profile's identifier.
 
 A profile identifier is a URI. Identifiers registered with IANA as described in the IANA Considerations section are URNs in the `urn:ietf:params:scim:profile` namespace. Profiles that are not registered MAY be identified by any other URI. Clients MUST ignore profile identifiers they do not recognize.
