@@ -168,7 +168,7 @@ When a request does not specify `sortBy`, Service Providers SHOULD return resour
 
 ## Updating Resources
 
-Service Providers MUST support the `PATCH` operation ([RFC7644], Section 3.5.2) for resource updates. Clients MUST use the `PATCH` operation for updates and SHALL NOT use the `PUT` operation.
+Service Providers MUST support the `PATCH` method ([RFC7644], Section 3.5.2) for resource updates. Clients MUST use the `PATCH` method for updates and MUST NOT use the `PUT` method. This profile does not change the requirement of [RFC7644], Section 3.5 that Service Providers support `PUT`, which Clients outside this profile can still use.
 
 This profile defines a restricted subset of the SCIM 2.0 `PATCH` method to ensure predictable behavior and high interoperability.
 
