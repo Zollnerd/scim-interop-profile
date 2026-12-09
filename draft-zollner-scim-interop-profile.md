@@ -245,6 +245,10 @@ Support for the `/Bulk` endpoint ([RFC7644], Section 3.7) is OPTIONAL.
 
 ## Error Handling
 
+### Error Response Format
+
+Service Providers MUST include a SCIM error response ([RFC7644], Section 3.12) in the body of every `4xx` and `5xx` response they generate, including `429` and `503` responses, with the `status` attribute set to the HTTP status code as a JSON string (for example, `"400"`). Clients MUST also accept a `status` sent as a JSON number, and MUST NOT require a SCIM error body in a `5xx` response that an intermediary generated.
+
 ### Uniqueness Conflicts
 
 When a `POST` or `PATCH` request attempts to create or modify a resource in a way that violates a uniqueness constraint (e.g., for attributes like `userName` or `emails`), the Service Provider MUST return an HTTP `409 Conflict` response ([RFC9110], Section 15.5.10). The response body MUST also include a SCIM error detail with the `scimType` set to `uniqueness`, as defined in [RFC7644], Section 3.12.
