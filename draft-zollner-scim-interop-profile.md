@@ -223,13 +223,13 @@ A Service Provider that rejects a PATCH operation violating the constraints defi
 
 ## Resource Lifecycle
 
-Service Providers MUST NOT treat a `PATCH` request as a deletion of the resource. A resource modified via `PATCH` MUST be retained by the Service Provider. Deletion of a resource can only be performed via an HTTP `DELETE` request.
+Service Providers MUST NOT treat a `PATCH` request as a deletion of the resource, even when it sets `active` to `false`. Service Providers MUST delete a resource only in response to the `DELETE` method, sent directly or as an operation in a `/Bulk` request. A Service Provider that does not support deleting resources of a type MUST respond to `DELETE` with HTTP `501 Not Implemented` ([RFC7644], Section 3.12) and MUST NOT change the resource.
 
-Service Providers MUST return `404 Not Found` in response to any operation targeting a deleted resource and MUST omit deleted resources from all query results.
+As [RFC7644], Section 3.6 requires, Service Providers MUST return HTTP `404 Not Found` in response to any request targeting a deleted resource and MUST omit deleted resources from all query results.
 
-After a resource is successfully deleted, its unique identifiers (such as `userName`) MUST NOT be considered in uniqueness conflict calculations and MUST be available for reassignment to a new resource.
+After a resource is successfully deleted, Service Providers MUST NOT consider the values of its attributes with a `uniqueness` of `server` or `global` (such as `userName`) in uniqueness conflict calculations, and MUST make those values available to a new resource. This strengthens the "SHOULD NOT" of [RFC7644], Section 3.6. The `id` of a deleted resource is never reassigned ([RFC7643], Section 3.1).
 
-Service Providers MUST NOT respond to an HTTP `DELETE` request by modifying resource attributes rather than deleting the resource (e.g., setting a User's `active` attribute to `false`).
+A Service Provider MAY retain a deleted resource internally, as [RFC7644], Section 3.6 allows, but MUST then behave as if the resource did not exist. Setting a User's `active` attribute to `false`, or otherwise modifying the resource while it remains visible, is not a deletion and MUST NOT be the response to a `DELETE` request.
 
 ## Concurrency and Versioning
 
