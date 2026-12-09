@@ -177,7 +177,7 @@ This profile defines a restricted subset of the SCIM 2.0 `PATCH` method to ensur
 #### Mandatory Use of the 'path' Attribute
 Every operation object within the `Operations` array MUST contain a `path` attribute. Clients MUST NOT issue "path-less" PATCH operations where the target attribute is implied by the keys within the `value` object.
 
-Service Providers MAY reject PATCH requests containing operations that lack a `path` attribute. A Service Provider that rejects such a request MUST return an HTTP `400 Bad Request` and a `scimType` error of `invalidSyntax`.
+A `remove` operation without a `path` already fails under [RFC7644], Section 3.5.2.2, with HTTP `400 Bad Request` and a `scimType` of `noTarget`. Service Providers MAY also reject `add` and `replace` operations that lack a `path` attribute. A Service Provider that rejects such an `add` or `replace` operation MUST return an HTTP `400 Bad Request` and a `scimType` error of `invalidSyntax`.
 
 #### Multi-Attribute Updates
 When a Client needs to update multiple attributes in a single HTTP request, it MUST provide a separate operation entry within the `Operations` array for each unique attribute path.
@@ -216,10 +216,10 @@ This section applies to both multi-valued simple attributes (e.g., the `schemas`
 
 A Service Provider that rejects a PATCH operation violating the constraints defined in this section MUST return an HTTP `400 Bad Request` and MUST use the `scimType` values as follows:
 
-* `invalidSyntax`: Missing `path`, or `remove` operation containing a `value`.
+* `invalidSyntax`: `add` or `replace` operation missing a `path`, or `remove` operation containing a `value`.
 * `invalidFilter`: Filter uses an operator other than `eq` and `and`.
 * `invalidPath`: Filter fails to target a specific sub-attribute, filter matches more than one element in a multi-valued attribute, or `path` refers to an attribute that is not defined.
-* `noTarget`: Filter in the `path` of an `add` or `replace` operation matches no element.
+* `noTarget`: Filter in the `path` of an `add` or `replace` operation matches no element, or `remove` operation missing a `path`.
 
 ## Resource Lifecycle
 
