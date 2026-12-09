@@ -69,7 +69,7 @@ Absolute requirements and prohibitions in this document, expressed using the BCP
 
 Service Providers claiming conformance with this profile MUST include the `conformsTo` attribute, defined below, in their `ServiceProviderConfig` response, and MUST include the identifier of this profile, `urn:ietf:params:scim:profile:interop`, in its `profiles` sub-attribute. A Service Provider MAY list the identifiers of additional profiles it conforms to. A Service Provider that does not conform to this profile MUST NOT include this profile's identifier.
 
-A profile identifier is a URI. Identifiers registered with IANA as described in the IANA Considerations section are URNs in the `urn:ietf:params:scim:profile` namespace. Profiles that are not registered MAY be identified by any other URI. Clients MUST ignore profile identifiers they do not recognize.
+A profile identifier is a URI. Identifiers registered with IANA as described in the IANA Considerations section are URNs in the `urn:ietf:params:scim:profile` namespace. An unregistered profile MUST NOT use an identifier in the `urn:ietf:params:scim:profile` namespace and MAY use any other URI. Clients MUST ignore profile identifiers they do not recognize.
 
 The `profiles` attribute is case exact. A Service Provider MUST return each profile identifier exactly as it is defined in the profile's specification or registry entry, and Clients compare profile identifiers octet by octet.
 
@@ -289,7 +289,7 @@ This document updates the registration of the "scim" URN namespace specified in 
 
 IANA is requested to create a registry called "SCIM Profile Identifiers" under the "System for Cross-domain Identity Management (SCIM) Schema URIs" registry group at <https://www.iana.org/assignments/scim>. The registration procedure is Specification Required [RFC8126]. Designated experts evaluate registrations for relevance to SCIM-based systems, for duplication or conflict with other profile definitions, and for whether the referenced specification defines conformance clearly enough for independent implementations.
 
-A registration MUST include a profile identifier, a descriptive name, and a reference to the profile's specification. Registered identifiers use the form `urn:ietf:params:scim:profile:{name}`, where `{name}` is an ASCII string that conforms to URN syntax requirements [RFC8141]. Once an identifier has been allocated, it MUST NOT be reallocated for a different purpose. Registration is optional; profiles MAY be identified by unregistered URIs.
+A registration MUST include a profile identifier, a descriptive name, and a reference to the profile's specification. Registered identifiers use the form `urn:ietf:params:scim:profile:{name}`, where `{name}` is an ASCII string that conforms to URN syntax requirements [RFC8141]. Once an identifier has been allocated, it MUST NOT be reallocated for a different purpose. Registration is optional; a profile that is not registered MUST NOT use an identifier in the `urn:ietf:params:scim:profile` namespace and MAY use any other URI.
 
 The initial contents of the registry are:
 
