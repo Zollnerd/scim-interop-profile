@@ -170,17 +170,17 @@ When a request does not specify `sortBy`, Service Providers SHOULD return resour
 
 Service Providers MUST support the `PATCH` operation ([RFC7644], Section 3.5.2) for resource updates. Clients MUST use the `PATCH` operation for updates and SHALL NOT use the `PUT` operation.
 
-This profile defines a restricted subset of the SCIM 2.0 `PATCH` method to ensure predictable behavior and high interoperability.
+This profile defines a restricted subset of SCIM `PATCH` operations ([RFC7644], Section 3.5.2) to ensure predictable behavior and high interoperability.
 
 ### General PATCH Constraints
 
-#### Mandatory Use of the 'path' Attribute
-Every operation object within the `Operations` array MUST contain a `path` attribute. Clients MUST NOT issue "path-less" PATCH operations where the target attribute is implied by the keys within the `value` object.
+#### Mandatory Use of the "path" Attribute
+Clients MUST include a `path` attribute in every operation object within the `Operations` array. Clients MUST NOT issue "path-less" PATCH operations where the target attribute is implied by the keys within the `value` object.
 
 Service Providers MAY reject PATCH requests containing operations that lack a `path` attribute. A Service Provider that rejects such a request MUST return an HTTP `400 Bad Request` and a `scimType` error of `invalidSyntax`.
 
 #### Multi-Attribute Updates
-When a Client needs to update multiple attributes in a single HTTP request, it MUST provide a separate operation entry within the `Operations` array for each unique attribute path.
+Each operation targets exactly one `path`. When a Client needs to update multiple attributes in a single HTTP request, it MUST provide a separate operation for each attribute. A request MAY contain several operations with the same `path`, for example a `remove` followed by an `add`; they are applied in order ([RFC7644], Section 3.5.2).
 
 #### Operation Names
 Clients MUST send the `op` member of each operation in lowercase (`add`, `remove`, or `replace`), as the values are given in [RFC7644], Section 3.5.2. Service Providers MUST accept the `op` member regardless of letter case.
@@ -189,14 +189,14 @@ Clients MUST send the `op` member of each operation in lowercase (`add`, `remove
 
 #### Singular Attributes (Simple and Complex)
 1.  **Simple Attribute Operation Equivalence:** For singular simple attributes (e.g., `userName`, `active`), Service Providers MUST treat `add` and `replace` as functionally equivalent.
-2.  **Complex Sub-attribute Targeting:**  When only intending to modify the value of a specific sub-attribute of a complex attribute, Clients SHOULD target that sub-attribute using dot-notation (e.g., `path: "name.givenName"`).
+2.  **Complex Sub-attribute Targeting:** When a Client intends to modify only one sub-attribute of a complex attribute, the Client SHOULD target that sub-attribute using attribute notation ([RFC7644], Section 3.10) (e.g., `path: "name.givenName"`).
 3.  **Complex Attribute Operations:**
-    *   **Replace:** If a Client targets a singular complex attribute in its entirety (e.g., `path: "name"`) using the `replace` operation, the `value` MUST be a JSON object. As specified in [RFC7644], Section 3.5.2.3, the Service Provider MUST update only the provided sub-attributes and MUST preserve the existing values of omitted sub-attributes.
-    *   **Add:** If a Client targets a singular complex attribute in its entirety using the `add` operation, the `value` MUST be a JSON object. The Service Provider MUST perform a partial merge, updating only the provided sub-attributes and preserving existing values for omitted sub-attributes. ([RFC7644], Section 3.5.2.1 states that if the target location exists the value is replaced, but does not state whether that applies to the whole complex attribute or to the provided sub-attributes; this profile specifies the latter so that `add` and `replace` behave identically.)
+    *   **Replace:** If a Client targets a singular complex attribute in its entirety (e.g., `path: "name"`) using the `replace` operation, the Client MUST send a JSON object as the `value`. As specified in [RFC7644], Section 3.5.2.3, the Service Provider MUST update only the provided sub-attributes and MUST preserve the existing values of omitted sub-attributes.
+    *   **Add:** If a Client targets a singular complex attribute in its entirety using the `add` operation, the Client MUST send a JSON object as the `value`. The Service Provider MUST perform a partial merge, updating only the provided sub-attributes and preserving existing values for omitted sub-attributes. [RFC7644], Section 3.5.2.1 states that if the target location exists the value is replaced, but does not state whether that applies to the whole complex attribute or to the provided sub-attributes; this profile specifies the latter so that `add` and `replace` behave identically.
     *   **Clearing a sub-attribute:** To clear a sub-attribute of a singular complex attribute, a Client MUST use a `remove` operation targeting that sub-attribute (e.g., `path: "name.familyName"`).
 
 #### Multi-valued Attributes (Simple and Complex)
-This section applies to both multi-valued simple attributes (e.g., the `schemas` attribute) and multi-valued complex attributes (e.g., `emails`, `addresses`).
+This section applies to both multi-valued simple attributes (e.g., a hypothetical `colors` extension attribute) and multi-valued complex attributes (e.g., `emails`, `addresses`). Clients do not modify the `schemas` attribute directly; it changes as described in [RFC7644], Section 3.5.2.
 
 1.  **Collection-Level Operations:**
     *   **Replace:** If a Client targets a multi-valued attribute path without a filter (e.g., `path: "emails"` or `path: "roles"`) using the `replace` operation, the `value` MUST be an array of objects/values. The Service Provider MUST replace the entire collection with the provided array.
