@@ -39,7 +39,7 @@ informative:
 
 --- abstract
 
-This document defines an implementation profile for the System for Cross-domain Identity Management (SCIM) 2.0. In the typical deployment model, an identity provider acting as a SCIM Client provisions and manages identities at multiple downstream service providers, while each service provider (commonly a multi-tenant application serving many customers) accepts provisioning connections from multiple different identity providers. This many-to-many integration model compounds the interoperability challenges arising from the wide range of optional features and implementation variations permitted by the base specification. This profile addresses those challenges by restricting the optional features and protocol variations permitted under the base specification and by establishing normative requirements for a common implementation baseline.
+This document defines an implementation profile for the System for Cross-domain Identity Management (SCIM) 2.0. In the typical deployment model, an identity provider acting as a SCIM Client provisions and manages identities at multiple downstream Service Providers, while each Service Provider (commonly a multi-tenant application serving many customers) accepts provisioning connections from multiple identity providers. This many-to-many integration model compounds the interoperability challenges arising from the wide range of optional features and implementation variations permitted by the SCIM core specifications, RFC 7643 and RFC 7644. This profile addresses those challenges by restricting those features and variations and by establishing normative requirements for a common implementation baseline. This document updates RFC 7643.
 
 --- middle
 
@@ -51,9 +51,9 @@ Source for this draft and an issue tracker can be found at https://github.com/Zo
 
 # Introduction
 
-The SCIM 2.0 standard [RFC7643], [RFC7644] provides a framework for automating identity provisioning across organizational boundaries. While the base specification's flexibility enables broad applicability, it also permits a wide range of implementation choices — in areas such as `PATCH` syntax, pagination, filtering, case sensitivity, and error handling — that have proven to be common sources of interoperability failure in practice. Where implementations diverge on these points, the result is integrations that require bespoke configuration and maintenance for each pairing.
+The SCIM 2.0 standard [RFC7643], [RFC7644] provides a framework for automating identity provisioning across organizational boundaries. While the flexibility of the core specifications enables broad applicability, it also permits a wide range of implementation choices (in areas such as `PATCH` syntax, pagination, filtering, case sensitivity, and error handling) that have proven to be common sources of interoperability failure in practice. Where implementations diverge on these points, each pairing of Client and Service Provider needs bespoke configuration and maintenance.
 
-This document specifies a profile for SCIM 2.0 that addresses these challenges by establishing required capabilities and restricting protocol variations that have proven problematic. Implementations conforming to this profile can be expected to interoperate without protocol-level customization.
+This document specifies a profile for SCIM 2.0 that addresses these challenges by establishing required capabilities and restricting protocol variations that have proven problematic. Implementations conforming to this profile can be expected to interoperate without protocol-level customization. Attribute mapping and other data requirements remain out of scope ({{scope-and-conformance}}).
 
 # Notational Conventions
 
