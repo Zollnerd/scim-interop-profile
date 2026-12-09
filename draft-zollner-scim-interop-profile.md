@@ -25,7 +25,8 @@ normative:
   RFC7644:
   RFC7643:
   RFC9865:
-  RFC9325:
+  BCP195:
+  RFC9525:
   RFC6585:
   RFC9110:
   RFC8126:
@@ -33,6 +34,9 @@ normative:
 
 informative:
   RFC6750:
+  RFC8705:
+  RFC9449:
+  RFC9700:
 
 ---
 
@@ -63,7 +67,7 @@ This document specifies a profile for SCIM 2.0 that addresses these challenges b
 
 This profile applies to SCIM 2.0 Service Providers and Clients.
 
-This profile defines protocol behavior that is independent of the data being provisioned. It does not define which attributes a Service Provider requires, which attribute values a Client must send, or how a Client authenticates to a Service Provider beyond the requirements in the Security Considerations section. Profiles for specific use cases, such as the IPSIE SCIM Account Lifecycle profile, define those requirements and may be used together with this profile. Unless a requirement states otherwise, the requirements in this document apply to every resource type that a Service Provider implements, including resource types defined outside [RFC7643].
+This profile defines protocol behavior that is independent of the data being provisioned. It does not define which attributes a Service Provider requires, which attribute values a Client must send, or how a Client authenticates to a Service Provider beyond the requirements in {{transport-and-authentication}}. Profiles for specific use cases, such as the IPSIE SCIM Account Lifecycle profile, define those requirements and may be used together with this profile. Unless a requirement states otherwise, the requirements in this document apply to every resource type that a Service Provider implements, including resource types defined outside [RFC7643].
 
 Absolute requirements and prohibitions in this document, expressed using the BCP 14 keywords "MUST", "MUST NOT", "SHALL", "SHALL NOT", and "REQUIRED" as defined in the Notational Conventions section above, are addressed to Service Providers, Clients, or both. A Service Provider is conformant with this profile if it satisfies all such requirements addressed to Service Providers and all such requirements addressed to both roles. A Client is conformant with this profile if it satisfies all such requirements addressed to Clients and all such requirements addressed to both roles.
 
@@ -255,15 +259,21 @@ Service Providers that limit the rate of requests SHOULD respond with HTTP `429 
 
 When a Client receives a `429` or `503` response, it MUST NOT retry the request before the time indicated by the `Retry-After` header has elapsed. A Client MUST accept both forms of the `Retry-After` header value, an HTTP-date and a number of seconds ([RFC9110], Section 10.2.3). If the response does not include a `Retry-After` header, the Client MUST wait before retrying, MUST increase the wait on each consecutive retry of the same request, and MUST stop retrying after a bounded number of attempts.
 
+## Transport and Authentication
+
+Clients and Service Providers MUST use Transport Layer Security (TLS) for all communication between them and MUST conform to BCP 195 [BCP195]. Clients MUST verify the Service Provider's identity as described in [RFC9525].
+
+The use of HTTP Basic Authentication is NOT RECOMMENDED. Clients SHOULD authenticate with OAuth 2.0 access tokens [RFC6750] that have a limited lifetime, as [RFC7644], Section 7.4 requires of bearer tokens, and implementations SHOULD follow the OAuth 2.0 Security Best Current Practice [RFC9700]. Sender-constrained access tokens, bound with mutual TLS [RFC8705] or DPoP [RFC9449], are RECOMMENDED.
+
 # Security Considerations
 
 ## Transport Security
 
-All communication between a Client and Service Provider MUST be secured using Transport Layer Security (TLS). Implementations MUST follow the recommendations in BCP 195 [RFC9325].
+SCIM requests and responses carry personal data and the credentials that authorize changes to accounts. {{transport-and-authentication}} requires TLS for every exchange, so that neither can be read or altered in transit.
 
 ## Authentication
 
-The use of HTTP Basic Authentication over TLS is NOT RECOMMENDED. Alternatives include OAuth 2.0 Bearer Tokens [RFC6750].
+A stolen bearer token or password gives its holder the Client's provisioning access until it expires or is revoked. For that reason, {{transport-and-authentication}} recommends short-lived and sender-constrained OAuth 2.0 access tokens over static credentials.
 
 ## Resource Addressing
 
