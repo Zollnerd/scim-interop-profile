@@ -283,7 +283,7 @@ IANA is requested to add Section 4 of this document to the References column of 
 
 ## SCIM URN Sub-namespace Update
 
-This document updates the registration of the "scim" URN namespace specified in Section 10.2.1 of [RFC7643]. IANA is requested to change the definition of the `type` keyword in the Declaration of Syntactic Structure from "either 'schemas' or 'api'" to "either 'schemas', 'api', or 'profile'", and to add to the Process of Identifier Assignment that identifiers with namespace type "profile" (e.g., `urn:ietf:params:scim:profile`) are assigned through the "SCIM Profile Identifiers" registry defined in this document.
+This document updates the registration of the `urn:ietf:params:scim` sub-namespace ([RFC7643], Section 10.1), whose specification template is in Section 10.2.1 of [RFC7643]. IANA is requested to change the definition of the `type` keyword in the Declaration of Syntactic Structure from "either 'schemas' or 'api'" to "either 'schemas', 'api', 'param', or 'profile'", and to add to the Process of Identifier Assignment that identifiers with namespace type "profile" (e.g., `urn:ietf:params:scim:profile`) are assigned through the "SCIM Profile Identifiers" registry defined in this document.
 
 ## SCIM Profile Identifiers Registry
 
