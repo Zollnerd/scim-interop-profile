@@ -162,7 +162,7 @@ Clients MUST support both index-based and cursor-based pagination. When a respon
 
 Service Providers MUST include the `pagination` attribute defined in [RFC9865], Section 4 in their `ServiceProviderConfig` response, including the `cursor` and `index` sub-attributes. A Service Provider that receives a pagination query parameter (`startIndex` or `cursor`) for a method it does not support MUST return an HTTP `400 Bad Request` error and MUST NOT ignore the parameter.
 
-If the `count` parameter is omitted from a request, Service Providers SHOULD return at least 100 results by default. A Service Provider that enforces a maximum number of results per page MUST set that maximum to at least 100, and MUST truncate to that maximum, rather than returning an error, when the Client specifies a `count` value that exceeds it.
+If the `count` parameter is omitted from a request, Service Providers SHOULD use a default page size of at least 100. A Service Provider that enforces a maximum number of results per page MUST set that maximum to at least 100, and MUST return no more than that maximum, rather than returning an error, when the Client specifies a `count` value that exceeds it. This overrides the `invalidCount` error of [RFC9865], Section 2.1 for a `count` above `maxPageSize`; `invalidCount` still applies when `count` changes between pages of a cursor-paginated query. The `maxResults` sub-attribute of `filter` ([RFC7643], Section 5) and the `maxPageSize` sub-attribute of `pagination` ([RFC9865], Section 4) MUST have the same value.
 
 When a request does not specify `sortBy`, Service Providers SHOULD return resources in the same order across pages of the same query, so that a Client paging through the results does not miss or repeat resources.
 
