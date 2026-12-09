@@ -87,7 +87,7 @@ Service Providers MUST implement the following configuration discovery endpoints
 *  `Schema` ([RFC7643], Section 7)
 *  `ResourceType` ([RFC7643], Section 6)
 
-Service Providers MUST publish an accurate list of schemas and attributes via the `/Schemas` endpoint, matching exactly what is implemented and supported by the service. All schemas referenced in resource type definitions returned by the `/ResourceTypes` endpoint MUST be available at the `/Schemas` endpoint.
+Service Providers MUST publish an accurate list of schemas and attributes via the `/Schemas` endpoint, matching exactly what is implemented and supported by the Service Provider, including each attribute's characteristics. In particular, the `caseExact` and `uniqueness` characteristics published for an attribute MUST match how the Service Provider compares and enforces its values. All schemas referenced in resource type definitions returned by the `/ResourceTypes` endpoint MUST be available at the `/Schemas` endpoint.
 
 The schema and resource type definitions for `ServiceProviderConfig`, `Schema`, and `ResourceType` MAY be omitted from the `/Schemas` and `/ResourceTypes` endpoints respectively, as these are configuration resources rather than provisioning targets.
 
