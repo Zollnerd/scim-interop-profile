@@ -77,6 +77,8 @@ The `profiles` attribute is case exact. A Service Provider MUST return each prof
 
 * `profiles`: A multi-valued list of profile identifiers. Type: String, case exact, required, mutability `readOnly`, returned `default`, uniqueness `none`.
 
+A Service Provider that includes this profile's identifier MUST return a `ServiceProviderConfig` consistent with it: `patch.supported` and `filter.supported` set to `true`, `filter.maxResults` of at least 100, the `pagination` attribute described in {{pagination}}, and an `etag.supported` value that reflects whether it supports entity tags.
+
 # Data Model Requirements
 
 ## Discovery Endpoints
