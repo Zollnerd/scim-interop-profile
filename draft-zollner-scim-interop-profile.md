@@ -275,6 +275,19 @@ Resources have two kinds of identifiers. The `id` attribute is assigned by the S
 
 A Service Provider that supports the HTTP `DELETE` method makes the unique identifiers of a deleted resource, such as `userName`, available for reassignment to a new resource, as described in the Resource Lifecycle section. Because the values of these attributes can change and be reused, Clients, Service Providers, and other systems SHOULD NOT use them as stable references to a resource, for example as the key for access grants or role assignments. They SHOULD use `id` for that purpose. A record keyed on a reusable value can end up applying to a different person than the one it was created for.
 
+# Privacy Considerations
+
+SCIM resources carry personal data, and this profile adds three ways for it to leak.
+
+Filters in request URIs:
+: The filters required by {{filtering}}, for example on `userName`, `emails.value`, or `externalId`, often contain personal data. A filter in a `GET` request URI can be recorded in access logs, proxies, and monitoring tools ([RFC7644], Section 7.5.2). `POST` queries to `/.search` keep the filter in the request body.
+
+Account existence:
+: A `409 Conflict` response ({{uniqueness-conflicts}}) and the lookups that follow it tell the Client that a value is in use. When uniqueness spans tenants, this reveals that the value exists in another tenant. Service Providers SHOULD scope uniqueness to the tenant where their data model allows it, and MUST NOT return resources the Client is not authorized to read in the lookups that {{filtering}} requires.
+
+User-Agent:
+: The `User-Agent` header required by {{data-format-and-http-headers}} identifies Client software and versions, not people. Clients SHOULD NOT include user or tenant identifiers in it.
+
 # IANA Considerations
 
 ## ServiceProviderConfig Schema Registry Entry
