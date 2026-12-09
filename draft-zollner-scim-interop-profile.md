@@ -185,6 +185,9 @@ When a Client needs to update multiple attributes in a single HTTP request, it M
 #### Operation Names
 Clients MUST send the `op` member of each operation in lowercase (`add`, `remove`, or `replace`), as the values are given in [RFC7644], Section 3.5.2. Service Providers MUST accept the `op` member regardless of letter case.
 
+#### Null and Empty Values
+Clients MUST NOT send `null`, an empty string, or an empty array as the `value` of an `add` or `replace` operation; to clear an attribute or sub-attribute, a Client uses a `remove` operation. A Service Provider that receives such a `value` MUST treat it as a request to make the target unassigned ([RFC7643], Section 2.5), and MUST NOT store an empty string as a value.
+
 ### Attribute-Specific Requirements
 
 #### Singular Attributes (Simple and Complex)
