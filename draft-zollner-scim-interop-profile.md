@@ -166,6 +166,10 @@ If the `count` parameter is omitted from a request, Service Providers SHOULD ret
 
 When a request does not specify `sortBy`, Service Providers SHOULD return resources in the same order across pages of the same query, so that a Client paging through the results does not miss or repeat resources.
 
+## Creating Resources
+
+When a Service Provider creates a resource in response to a `POST` request, it MUST return HTTP `201 Created` with a body that contains at least the `id` attribute of the new resource. [RFC7644], Section 3.3 says the body SHOULD contain the full representation; this profile requires at least `id`, which Clients need to address the resource ({{endpoint-structure}}).
+
 ## Updating Resources
 
 Service Providers MUST support the `PATCH` operation ([RFC7644], Section 3.5.2) for resource updates. Clients MUST use the `PATCH` operation for updates and SHALL NOT use the `PUT` operation.
